@@ -1,8 +1,26 @@
-# herdr-devcontainer-agents
+# herdr-devcontainer-agents (fork with macOS support)
 
 A [herdr](https://herdr.dev) plugin that shows coding agents that run inside
 dev containers as normal herdr agents: in the sidebar, in `herdr agent list`,
 with idle / working / blocked state and notifications.
+
+## About this fork
+
+This is a fork of
+[pglira/herdr-devcontainer-agents](https://github.com/pglira/herdr-devcontainer-agents).
+The original plugin works on Linux only: it finds container processes in the
+host `/proc`. This fork adds macOS, where the containers run in a Linux VM
+(OrbStack, Docker Desktop); see [macOS](#macos) below.
+
+- The change is proposed upstream in
+  [pglira/herdr-devcontainer-agents#1](https://github.com/pglira/herdr-devcontainer-agents/pull/1).
+  Once it is merged, use the original repository.
+- Branches: `main` is the pull request branch (upstream plus the macOS change),
+  `fork` (the default) adds only this note.
+- The plugin ID stays `pglira.devcontainer-agents`, so commands and paths below
+  are the same as upstream. Install either the original or this fork, not both.
+- Tested on macOS with herdr 0.9.5 and OrbStack. On Linux the code path is
+  the upstream one.
 
 ## The problem
 
@@ -70,8 +88,11 @@ needs a host user with ptrace access to those processes.
 ## Install
 
 ```sh
-herdr plugin install pglira/herdr-devcontainer-agents
+herdr plugin install vental/herdr-devcontainer-agents
 ```
+
+On Linux the original works as well:
+`herdr plugin install pglira/herdr-devcontainer-agents`.
 
 The watcher starts when the herdr server starts, and when a workspace gets focus
 or a pane opens. One watcher runs per herdr server. It stops when its server
