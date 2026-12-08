@@ -1,4 +1,4 @@
-id = "pglira.devcontainer-agents"
+id = "vental.devcontainer-agents"
 name = "Devcontainer Agents"
 version = "0.1.0"
 min_herdr_version = "0.9.0"

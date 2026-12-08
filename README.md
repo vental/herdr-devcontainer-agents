@@ -16,9 +16,10 @@ host `/proc`. This fork adds macOS, where the containers run in a Linux VM
   [pglira/herdr-devcontainer-agents#1](https://github.com/pglira/herdr-devcontainer-agents/pull/1).
   Once it is merged, use the original repository.
 - Branches: `main` is the pull request branch (upstream plus the macOS change),
-  `fork` (the default) adds only this note.
-- The plugin ID stays `pglira.devcontainer-agents`, so commands and paths below
-  are the same as upstream. Install either the original or this fork, not both.
+  `fork` (the default) adds this note and the fork's own plugin ID.
+- The plugin ID is `vental.devcontainer-agents` (upstream:
+  `pglira.devcontainer-agents`). Install either the original or this fork, not
+  both: two watchers would report the same panes.
 - Tested on macOS with herdr 0.9.5 and OrbStack. On Linux the code path is
   the upstream one.
 
@@ -91,9 +92,6 @@ needs a host user with ptrace access to those processes.
 herdr plugin install vental/herdr-devcontainer-agents
 ```
 
-On Linux the original works as well:
-`herdr plugin install pglira/herdr-devcontainer-agents`.
-
 The watcher starts when the herdr server starts, and when a workspace gets focus
 or a pane opens. One watcher runs per herdr server. It stops when its server
 stops or when you disable the plugin.
@@ -101,17 +99,17 @@ stops or when you disable the plugin.
 ## Commands
 
 ```sh
-herdr plugin action invoke pglira.devcontainer-agents.status   # held panes
-herdr plugin action invoke pglira.devcontainer-agents.restart
+herdr plugin action invoke vental.devcontainer-agents.status   # held panes
+herdr plugin action invoke vental.devcontainer-agents.restart
 ```
 
 The log is `watcher-<id>.log` in the plugin state directory
-(`~/.local/state/herdr/plugins/pglira.devcontainer-agents/`).
+(`~/.local/state/herdr/plugins/vental.devcontainer-agents/`).
 
 ## Configuration
 
 Optional file `config.env` in the plugin config directory
-(`herdr plugin config-dir pglira.devcontainer-agents`):
+(`herdr plugin config-dir vental.devcontainer-agents`):
 
 ```sh
 # Seconds between two scans.
